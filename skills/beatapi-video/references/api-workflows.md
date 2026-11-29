@@ -69,7 +69,7 @@ old name of `url`.
 the task lookup. Filters: `status` (`queued`, `processing`, `succeeded`,
 `failed`), `model`, `created_after`, `created_before`, `api_key_id` and `limit`
 (1-100); pass `next_cursor` back as `cursor` for the next page. Calls that answer
-inside the response (social data, web, SEO, text) are not tasks and are not
+inside the response (social data, web, SEO, ads data, text) are not tasks and are not
 listed.
 
 `callback_url` is accepted only by `POST /v1/images/tasks` and

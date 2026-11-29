@@ -16,7 +16,7 @@ polling, or wonder how to spell an enum value. The main Skill is
   `next_cursor` as `cursor` for the next page; the last page has none, and an
   edited cursor is 400 `bad_request`. `status` follows the lifecycle, so
   `processing` also matches a workflow stage such as `storyboard_ready`. Sync
-  calls (social data, web, SEO, text models) are not tasks and never appear.
+  calls (social data, web, SEO, ads data, text models) are not tasks and never appear.
 - **Callback**: only the image and video create endpoints (`POST /v1/images/tasks`,
   `POST /v1/videos/tasks`) accept `callback_url`, a public HTTPS URL for that one
   task. It must share scheme, host and port with a webhook endpoint you have

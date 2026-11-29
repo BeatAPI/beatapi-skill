@@ -1,6 +1,6 @@
 ---
 name: beatapi-video
-description: Use when a user asks an agent to call BeatAPI Model, Social Data, SEO Data, Web Search, or Workflow capabilities. Prefer bundled MCP tools when available or the official CLI as a fallback; covers text, image, video, social-data actions, Effects, Music Video, Ecommerce Video, Video Analysis, Realtime sessions, task monitoring, usage, webhooks, and API errors.
+description: Use when a user asks an agent to call BeatAPI Model, Social Data, SEO Data, Ads Data, Web Search, or Workflow capabilities. Prefer bundled MCP tools when available or the official CLI as a fallback; covers text, image, video, social-data actions, Effects, Music Video, Ecommerce Video, Video Analysis, Realtime sessions, task monitoring, usage, webhooks, and API errors.
 ---
 
 # BeatAPI Agent Toolkit
@@ -14,7 +14,7 @@ page it links is bundled here as `references/<path>`; open the local copy:
 schema hash), [run.md](references/run.md) (preview, stored result reads, polling),
 [errors.md](references/errors.md), [billing.md](references/billing.md),
 [free-models.md](references/free-models.md). The loop applies to text,
-image, video, decision, social data, SEO data and Web capabilities. Availability
+image, video, decision, social data, SEO data, ads data and Web capabilities. Availability
 and price come from live Search and Inspect; never hardcode a list of models.
 
 Use `web_search`, `web_read`, `web_map`, `web_research` when available. Read

@@ -9,6 +9,9 @@
 
 ### Added
 
+- Ad library data (`data:ads.*`: Meta, Google and TikTok ads, $0.003 per call) named wherever the Skill
+  lists SEO data, plus a competitor ad research recipe (`recipes/ads-competitor-research.md`):
+  find advertisers, pull ads per platform, drill into details and TikTok analysis, then report.
 - Lyria in the music recipe (trigger words Lyria, Flow Music): `model:lyria-3.5` and
   `model:lyria-3-pro` with `generate` (description and/or lyrics, `duration`, `bpm`, `seed`),
   `extend`, `replace_section` and `lyrics`, their prices, that length is guidance, and that a

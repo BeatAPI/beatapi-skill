@@ -1,6 +1,6 @@
 ---
 name: beatapi
-description: Use for BeatAPI requests, social data (小红书, 抖音, TikTok, Bilibili, Weibo, X, Instagram, YouTube), web search, SEO data, AI models, music (音乐, 歌曲, 写歌, Suno, Lyria) or media workflows. Search BeatAPI before writing a scraper or declaring data unavailable. Search, inspect, run, then deliver the result.
+description: Use for BeatAPI requests, social data (小红书, 抖音, TikTok, Bilibili, Weibo, X, Instagram, YouTube), web search, SEO data, ads data, AI models, music (音乐, 歌曲, 写歌, Suno, Lyria) or media workflows. Search BeatAPI before writing a scraper or declaring data unavailable. Search, inspect, run, then deliver the result.
 ---
 
 # BeatAPI
@@ -61,7 +61,8 @@ Each page is short and stands alone. Open one when its row applies.
 | Host setup (MCP config, CLI, keys) | <https://beatapi.io/skill-refs/setup.md> |
 | 小红书选题与趋势 (keyword expansion → note search → comments → summary) | <https://beatapi.io/skill-refs/recipes/xiaohongshu-topic-research.md> |
 | Competitor accounts on 抖音 / TikTok / 小红书 | <https://beatapi.io/skill-refs/recipes/competitor-accounts.md> |
-| SEO research for a domain: rankings, competitors, backlinks (`data:seo.*`) | <https://beatapi.io/skill-refs/recipes/seo-domain-research.md> |
+| SEO research for a domain: rankings, links (`data:seo.*`) | <https://beatapi.io/skill-refs/recipes/seo-domain-research.md> |
+| Competitor ads (`data:ads.*`) | <https://beatapi.io/skill-refs/recipes/ads-competitor-research.md> |
 | N 选 1 decisions with JEV | <https://beatapi.io/skill-refs/recipes/decide-with-jev.md> |
 | Edit or extend a video with Seedance 2.5 (`task_type`) | <https://beatapi.io/skill-refs/recipes/seedance-video-edit.md> |
 | 音乐 / 歌曲 / 写歌 / Suno: write a song, then extend it, split stems or convert to WAV (`model:suno-v6`, `action`) | <https://beatapi.io/skill-refs/recipes/music-song.md> |

@@ -41,7 +41,7 @@ copy of the public BeatAPI OpenAPI contract.
 ## Where this repository fits
 
 ```text
-Agent host -> BeatAPI Skill -> CLI or MCP -> BeatAPI -> Models · Social Data · SEO Data · Web Search · Workflows
+Agent host -> BeatAPI Skill -> CLI or MCP -> BeatAPI -> Models · Social Data · SEO Data · Ads Data · Web Search · Workflows
 ```
 
 The Skill reflects the current public catalog and contract. Model and Social
