@@ -45,24 +45,25 @@ Each page is short and stands alone. Open one when its row applies.
 
 | When | Page |
 | --- | --- |
-| Search finds nothing useful, or you want filters, overviews, paging | <https://beatapi.io/skill-refs/search.md> |
+| Search finds nothing useful; filters, overviews, paging | <https://beatapi.io/skill-refs/search.md> |
 | Reading a contract: readiness, price tiers, `schema_hash` | <https://beatapi.io/skill-refs/inspect.md> |
-| Running: previews and `items`, async tasks and polling, idempotency, text models, JEV | <https://beatapi.io/skill-refs/run.md> |
-| A finished task's `output.url`, listing tasks, `callback_url`, enum spelling | <https://beatapi.io/skill-refs/tasks.md> |
+| Running: previews, `items`, async tasks, idempotency, text models, JEV | <https://beatapi.io/skill-refs/run.md> |
+| A task's `output.url`, listing tasks, `callback_url`, enums | <https://beatapi.io/skill-refs/tasks.md> |
 | Any error, a 429 or a timeout | <https://beatapi.io/skill-refs/errors.md> |
 | Keys, balance, usage, reporting what a call cost | <https://beatapi.io/skill-refs/billing.md> |
 | Free models: what is free right now, and its limits | <https://beatapi.io/skill-refs/free-models.md> |
-| Web search, read, map, research (MCP tools `web_search`, `web_read`, `web_map`, `web_research`) | <https://beatapi.io/skill-refs/web-search.md> |
+| Web search, read, map, research (MCP `web_search`, `web_read`, `web_map`, `web_research`) | <https://beatapi.io/skill-refs/web-search.md> |
 | Host setup (MCP config, CLI, keys) | <https://beatapi.io/skill-refs/setup.md> |
-| 小红书选题与趋势 (keyword expansion → note search → comments → summary) | <https://beatapi.io/skill-refs/recipes/xiaohongshu-topic-research.md> |
+| 小红书选题与趋势 (keywords → notes → comments) | <https://beatapi.io/skill-refs/recipes/xiaohongshu-topic-research.md> |
 | Competitor accounts on 抖音 / TikTok / 小红书 | <https://beatapi.io/skill-refs/recipes/competitor-accounts.md> |
-| SEO research for a domain: rankings, links (`data:seo.*`) | <https://beatapi.io/skill-refs/recipes/seo-domain-research.md> |
+| SEO for a domain: rankings, links (`data:seo.*`) | <https://beatapi.io/skill-refs/recipes/seo-domain-research.md> |
 | Competitor ads (`data:ads.*`) | <https://beatapi.io/skill-refs/recipes/ads-competitor-research.md> |
 | N 选 1 decisions with JEV | <https://beatapi.io/skill-refs/recipes/decide-with-jev.md> |
-| Edit or extend a video with Seedance 2.5 (`task_type`) | <https://beatapi.io/skill-refs/recipes/seedance-video-edit.md> |
+| Edit or extend a Seedance 2.5 video (`task_type`) | <https://beatapi.io/skill-refs/recipes/seedance-video-edit.md> |
 | 音乐 / 写歌 / Suno: songs, stems, WAV (`model:suno-v6`) | <https://beatapi.io/skill-refs/recipes/music-song.md> |
-| Lyria / 谷歌音乐: set length and tempo (`model:lyria-3.5`) | <https://beatapi.io/skill-refs/recipes/music-lyria.md> |
+| Lyria / 谷歌音乐 (`model:lyria-3.5`) | <https://beatapi.io/skill-refs/recipes/music-lyria.md> |
 | TTS / 语音合成 / 配音 (`model:seed-tts-3.0`) | <https://beatapi.io/skill-refs/recipes/speech-seed-tts.md> |
+| 音效 / 配音 / 分轨 (`model:seed-audio-1.5`) | <https://beatapi.io/skill-refs/recipes/audio-seed-audio.md> |
 
 Direct APIs for developers (`/v1/responses`, `/v1/systemone`, OpenAPI):
 <https://docs.beatapi.io/>. Source: <https://github.com/BeatAPI/beatapi-skill>.

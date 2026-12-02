@@ -9,6 +9,10 @@
 
 ### Added
 
+- Audio recipe (`recipes/audio-seed-audio.md`, trigger words 音效, 视频配音, 分轨): `model:seed-audio-1.5`
+  through `action` — dialogue, sound effects and music from a description (`generate`), a video's soundtrack
+  (`video_to_audio`), its speech in another of 30 languages (`video_dubbing`) and speaker/sfx/bgm stems
+  (`separate`), priced per minute of audio returned ($0.15, $0.90, $0.60, $0.05 per minute of tracks).
 - Speech recipe (`recipes/speech-seed-tts.md`, trigger words TTS, 语音合成, 配音): read text aloud
   with `model:seed-tts-3.0` (520 voices, 119 languages and Chinese accents, `voice_instruction`,
   `speed`, `volume`, `pitch`, `sample_rate`), its per-character prices ($30.88 per 1M Chinese,
