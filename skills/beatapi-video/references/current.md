@@ -60,8 +60,9 @@ Each page is short and stands alone. Open one when its row applies.
 | Competitor ads (`data:ads.*`) | <https://beatapi.io/skill-refs/recipes/ads-competitor-research.md> |
 | N 选 1 decisions with JEV | <https://beatapi.io/skill-refs/recipes/decide-with-jev.md> |
 | Edit or extend a video with Seedance 2.5 (`task_type`) | <https://beatapi.io/skill-refs/recipes/seedance-video-edit.md> |
-| 音乐 / 歌曲 / 写歌 / Suno: write a song, then extend it, split stems or convert to WAV (`model:suno-v6`, `action`) | <https://beatapi.io/skill-refs/recipes/music-song.md> |
-| Lyria / 谷歌音乐 / Flow Music: a song with a set length and tempo, then extend or rewrite a section (`model:lyria-3.5`, `action`) | <https://beatapi.io/skill-refs/recipes/music-lyria.md> |
+| 音乐 / 写歌 / Suno: songs, stems, WAV (`model:suno-v6`) | <https://beatapi.io/skill-refs/recipes/music-song.md> |
+| Lyria / 谷歌音乐: set length and tempo (`model:lyria-3.5`) | <https://beatapi.io/skill-refs/recipes/music-lyria.md> |
+| TTS / 语音合成 / 配音 (`model:seed-tts-3.0`) | <https://beatapi.io/skill-refs/recipes/speech-seed-tts.md> |
 
 Direct APIs for developers (`/v1/responses`, `/v1/systemone`, OpenAPI):
 <https://docs.beatapi.io/>. Source: <https://github.com/BeatAPI/beatapi-skill>.

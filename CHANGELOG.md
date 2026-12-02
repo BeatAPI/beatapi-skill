@@ -9,6 +9,11 @@
 
 ### Added
 
+- Speech recipe (`recipes/speech-seed-tts.md`, trigger words TTS, 语音合成, 配音): read text aloud
+  with `model:seed-tts-3.0` (520 voices, 119 languages and Chinese accents, `voice_instruction`,
+  `speed`, `volume`, `pitch`, `sample_rate`), its per-character prices ($30.88 per 1M Chinese,
+  $20.96 per 1M other characters), voice picking by suffix and splitting long text. The music
+  index rows are shortened to keep SKILL.md under its size limit.
 - Ad library data (`data:ads.*`: Meta, Google and TikTok ads, $0.003 per call) named wherever the Skill
   lists SEO data, plus a competitor ad research recipe (`recipes/ads-competitor-research.md`):
   find advertisers, pull ads per platform, drill into details and TikTok analysis, then report.
