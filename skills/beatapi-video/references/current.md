@@ -61,7 +61,7 @@ Each page is short and stands alone. Open one when its row applies.
 | N 选 1 decisions with JEV | <https://beatapi.io/skill-refs/recipes/decide-with-jev.md> |
 | Edit or extend a Seedance 2.5 video (`task_type`) | <https://beatapi.io/skill-refs/recipes/seedance-video-edit.md> |
 | 音乐 / 写歌 / Suno: songs, stems, WAV (`model:suno-v6`) | <https://beatapi.io/skill-refs/recipes/music-song.md> |
-| Lyria / 谷歌音乐 (`model:lyria-3.5`) | <https://beatapi.io/skill-refs/recipes/music-lyria.md> |
+| Lyria / 谷歌音乐 (`model:lyria-4`) | <https://beatapi.io/skill-refs/recipes/music-lyria.md> |
 | TTS / 语音合成 / 配音 (`model:seed-tts-3.0`) | <https://beatapi.io/skill-refs/recipes/speech-seed-tts.md> |
 | 音效 / 配音 / 分轨 (`model:seed-audio-1.5`) | <https://beatapi.io/skill-refs/recipes/audio-seed-audio.md> |
 

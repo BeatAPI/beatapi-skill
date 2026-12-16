@@ -9,6 +9,10 @@
 
 ### Added
 
+- Lyria 4 in the Lyria recipe (`model:lyria-4`, now the index row's example): the model plans the
+  song's length (no `duration`), `cover` remakes a song in a new style or with its lyrics translated on the
+  same melody, `upload` starts from the user's own instrumental (no vocals) for `extend`, `replace_section`
+  or `cover`; Lyria 4 songs and edits $0.08, upload $0.01, lyrics $0.02. `model:lyria-3.5` stays for a set length.
 - Audio recipe (`recipes/audio-seed-audio.md`, trigger words 音效, 视频配音, 分轨): `model:seed-audio-1.5`
   through `action` — dialogue, sound effects and music from a description (`generate`), a video's soundtrack
   (`video_to_audio`), its speech in another of 30 languages (`video_dubbing`) and speaker/sfx/bgm stems
