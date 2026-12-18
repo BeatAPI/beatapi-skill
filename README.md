@@ -143,6 +143,15 @@ npm run submission:build
 
 The artifact is written to `dist/beatapi-video-skill.zip`.
 
+## Also Available On
+
+[![Try AI Image Suite on RapidAPI](https://img.shields.io/badge/Try%20on%20RapidAPI-AI%20Image%20Suite-0055DA?style=flat-square)](https://rapidapi.com/kh844257437/api/ai-image-generator-editor-api-nano-banana-3-flux-mj) [![Try AI Video Suite on RapidAPI](https://img.shields.io/badge/Try%20on%20RapidAPI-AI%20Video%20Suite-0055DA?style=flat-square)](https://rapidapi.com/kh844257437/api/ai-video-generator-api-seedance-2-5-veo-3-1-kling-4-5)
+
+- **RapidAPI Hub (AI Image Suite):** [AI Image Generator & Editor API on RapidAPI](https://rapidapi.com/kh844257437/api/ai-image-generator-editor-api-nano-banana-3-flux-mj) — official BeatAPI access channel on RapidAPI Hub
+- **RapidAPI Hub (AI Video Suite):** [AI Video Generator API on RapidAPI](https://rapidapi.com/kh844257437/api/ai-video-generator-api-seedance-2-5-veo-3-1-kling-4-5) — official BeatAPI access channel on RapidAPI Hub
+- **RapidAPI Hub (Veo 3.1):** [Veo 3.1 API on RapidAPI](https://rapidapi.com/kh844257437/api/veo-3-1-api-ai-text-image-to-video-8s-native-audio) — official BeatAPI access channel on RapidAPI Hub
+- **Apify Store:** [Nano Banana 3 Actor](https://apify.com/beatapi/beatapi-nano-banana-3) · [Seedream 5.5 Actor](https://apify.com/beatapi/beatapi-seedream-5-5) — official BeatAPI access channels on Apify Store
+
 ## Security
 
 Do not place API keys, webhook secrets, private media, or customer task data in
