@@ -1,6 +1,6 @@
 # Recipe: read text aloud with Seed TTS 3.0
 
-For 语音合成, 文字转语音, 配音, 朗读, TTS, a voiceover or narration, search `tts` or `语音合成`: `model:seed-tts-3.0`, ByteDance's text-to-speech model. Full reference with all 520 voices: <https://docs.beatapi.io/audio-api/seed-tts-3>. It is a beta served through a third-party route; a failed task is not billed.
+For 语音合成, 文字转语音, 配音, 朗读, TTS, a voiceover or narration, search `tts` or `语音合成`: `model:seed-tts-3.0`, ByteDance's text-to-speech model. Full reference with all 520 voices: <https://beatapi.io/docs/audio-api/seed-tts-3>. It is a beta served through a third-party route; a failed task is not billed.
 
 It is speech, not music: no `action`, no follow-ups, and the music fields (`lyrics`, `style`, `source_task_id` and the rest) are refused. Each call returns one MP3 in `data.output.url`.
 

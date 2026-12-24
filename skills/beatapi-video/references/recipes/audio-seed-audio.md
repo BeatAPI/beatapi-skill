@@ -1,6 +1,6 @@
 # Recipe: dialogue, sound effects, video soundtracks and dubbing with Seed Audio 1.5
 
-For 音效, 对白, 配乐, 给视频配声音, 视频配音, 视频翻译, 分轨 or 人声分离, search `sound effects` or `视频配音`: `model:seed-audio-1.5`, ByteDance's audio model. Full reference: <https://docs.beatapi.io/audio-api/seed-audio-1-5>. It is a beta served through a third-party route; a failed task is not billed.
+For 音效, 对白, 配乐, 给视频配声音, 视频配音, 视频翻译, 分轨 or 人声分离, search `sound effects` or `视频配音`: `model:seed-audio-1.5`, ByteDance's audio model. Full reference: <https://beatapi.io/docs/audio-api/seed-audio-1-5>. It is a beta served through a third-party route; a failed task is not billed.
 
 One model, four operations picked with `action` (default `generate`). Each action takes only its own fields; any other field is refused with 400. There are no follow-ups and no `source_task_id`.
 
