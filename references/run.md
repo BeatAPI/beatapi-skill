@@ -2,7 +2,7 @@
 
 Read this when you run a capability: input, previews and `items`, async tasks
 and polling, idempotency, text models, JEV. Step 3 of the Search → Inspect → Run
-loop in the main Skill (<https://beatapi.io/skill.md>). Run needs the key.
+loop in the main Skill (<https://beatapi.io/SKILL.md>). Run needs the key.
 
 ```sh
 curl -sS -X POST https://api.beatapi.io/v1/capabilities/run \

@@ -6,6 +6,7 @@
    use `beatapi files upload` only on selected files.
 2. Write a continuity sheet with fixed traits and a shot list. Inspect a
    multi-image model for supported count, aspect ratio and image field.
+   See [Nano Banana 3](https://beatapi.io/nano-banana-3-api) for image examples.
    Test one still before generating the other storyboard frames.
 
 | Shot | Fixed details | Movement and end frame |

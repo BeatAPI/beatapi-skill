@@ -22,7 +22,7 @@ beatapi capabilities run "$ref" --file "$job/input.json" \
   --idempotency-key "$job_key" --output "$job/start.json" >/dev/null
 ```
 
-CLI 0.4.0 also prints JSON to stdout. `--output` creates a new JSON file and
+The CLI also prints JSON to stdout. `--output` creates a new JSON file and
 refuses overwrites **after** the API call. A write error does not prove a
 failed start. Recover the original task before considering any retry.
 

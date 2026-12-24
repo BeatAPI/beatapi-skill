@@ -1,16 +1,32 @@
 # Contributing
 
-1. Fork the repository and create a focused branch.
-2. Keep `SKILL.md` concise and move detailed API material into `references/`.
-3. Mirror every change to `SKILL.md` or `references/` into the installable
-   Skill: copy `references/<path>` to `skills/beatapi-video/references/<path>`
-   unchanged, and `SKILL.md` to `skills/beatapi-video/references/current.md`
-   without its frontmatter block. `npm test` fails on drift.
-4. Do not hand-edit generated contract references.
-5. Run `npm run contract:sync` after a reviewed BeatAPI OpenAPI update.
-6. Run `npm run verify` before opening a pull request.
-7. Never include real API keys, user media, or private task data.
+Choose a single skill for each change.
 
-Changes to workflow behavior must include a matching test prompt or structural
-test.
+- `beatapi-core` handles individual model and data calls.
+- `beatapi-build` holds server-side integration templates.
+- `beatapi-workflows` turns several calls into one deliverable.
+- `beatapi-video` covers specialist video workflows and legacy task recovery.
+
+Keep each file in the first three skills within 4,500 bytes. Put examples
+under `references/` and link them from that skill’s `SKILL.md`. Keep trigger
+descriptions distinct. Add a test or evaluation prompt for changed behavior.
+
+## Update shared sources
+
+Edit the public `SKILL.md` or `references/` at the root and run
+`npm run pages:sync` to refresh the standalone video bundle. The public
+index must stay under 4,500 bytes and each page at or below 4,500 bytes.
+
+For a reviewed OpenAPI change, set `BEATAPI_OPENAPI_SOURCE` to the exact
+upstream YAML file and run `npm run contract:sync`. This updates both copies
+and the lock. Without that variable, `npm run contract:check` checks only
+the repository copies and lock.
+
+## Before a pull request
+
+Run `npm run verify` to validate all four skills and build the
+[standalone video ZIP](docs/submission-checklist.md). `npm run validate:skill`
+runs the same tests without packaging. Use `CHECK_SKILL_LINKS=1 npm test`
+to check external links. Keep credentials, private media and task data out of
+commits and issue reports.
 

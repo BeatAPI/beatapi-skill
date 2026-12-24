@@ -34,8 +34,11 @@ function scan(path, text) {
   // Avoid emitting the matching text (which may itself be sensitive).
   assert.ok(!credential.test(text), `Potential credential in ${path}`);
   assert.ok(!/\bdocs\.beatapi\.io\b/i.test(text), `Obsolete documentation host in ${path}`);
+  for (const [url] of text.matchAll(/https:\/\/beatapi\.io\/skill(?:\.md)?(?![\w-])/gi))
+    assert.equal(url, "https://beatapi.io/SKILL.md", path);
 }
 
+const slug = title => title.toLowerCase().replace(/[^\p{L}\p{N}_\s-]/gu, "").trim().replace(/\s+/g, "-");
 const urls = new Set();
 function checkLinks(path, text, base) {
   for (const [, markdown, html, auto] of text.matchAll(/\]\(([^)]+)\)|(?:src|href)="([^"]+)"|<(https:\/\/[^>\s]+)>/g)) {
@@ -52,13 +55,15 @@ function checkLinks(path, text, base) {
     assert.ok(info.isFile() || info.isDirectory(), target);
     if (fragment) {
       const headings = [...read(target).matchAll(/^#+ (.+)$/gm)];
-      assert.ok(headings.some(([, title]) => title.toLowerCase().replaceAll(" ", "-") === fragment), link);
+      assert.ok(headings.some(([, title]) => slug(title) === decodeURIComponent(fragment)), link);
     }
   }
 }
 
 test("README links resolve to local files or HTTPS resources", () => {
-  scan("README.md", readme);
+  assert.equal(slug("Setup:  CLI, MCP & SDK!"), "setup-cli-mcp-sdk");
+  for (const path of ["README.md", "SKILL.md", "CONTRIBUTING.md", "CHANGELOG.md", "package.json", "docs/submission-checklist.md"])
+    scan(path, read(join(root, path)));
   checkLinks(join(root, "README.md"), readme, root);
 });
 
@@ -67,6 +72,7 @@ for (const name of names) {
     const dir = join(skills, name);
     const entry = read(join(dir, "SKILL.md"));
     validateHeader(entry, name);
+    for (const [, asset] of entry.matchAll(/`(assets\/[^`]+)`/g)) assert.ok(statSync(join(dir, asset)).isFile());
     const files = readdirSync(dir, { recursive: true, withFileTypes: true });
     for (const file of files) {
       assert.ok(!file.isSymbolicLink(), file.name);

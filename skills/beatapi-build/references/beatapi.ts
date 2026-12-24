@@ -32,7 +32,7 @@ async function request(path: string, body?: string, key?: string): Promise<Task>
     method: body === undefined ? "GET" : "POST", body,
     headers: {
       Authorization: `Bearer ${apiKey()}`,
-      "Content-Type": "application/json",
+      ...(body === undefined ? {} : { "Content-Type": "application/json" }),
       ...(key ? { "Idempotency-Key": key } : {}),
     },
     cache: "no-store", redirect: "error", signal: AbortSignal.timeout(30000),

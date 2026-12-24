@@ -1,7 +1,7 @@
 # Recipe: competitor accounts (抖音 / TikTok / 小红书)
 
 Goal: profile a set of accounts and compare their recent posts. Uses the
-Search → Inspect → Run loop from <https://beatapi.io/skill.md>. Inspect each
+Search → Inspect → Run loop from <https://beatapi.io/SKILL.md>. Inspect each
 reference before the first run; inputs below are the required ones.
 
 ## 1. Find the account id

@@ -5,13 +5,13 @@ maximum pages before spending. No likes, comments, follows, messages or
 posting. Search each platform for profile and post actions separately.
 Inspect these candidates again before use.
 
-| Platform | Candidate and first input | Next page |
-| --- | --- | --- |
-| X | `data:twitter.user_tweets` with `userName` or `userId` | `next_cursor` → `cursor` |
-| TikTok | `data:tiktok.web.fetch_user_post` with profile `secUid` | `cursor` |
-| YouTube | `data:youtube.web_v2.get_channel_videos` with `channel_id` | `continuation_token` |
-| 小红书 | `data:xiaohongshu.app_v2.get_user_posted_notes` with `user_id` | `cursor` |
-| 抖音 | `data:douyin.app.v3.fetch_user_post_videos` with `sec_user_id` | `max_cursor` |
+| Platform | Profile lookup | Posts input | Next page |
+| --- | --- | --- | --- |
+| X | `data:twitter.user_info` | `data:twitter.user_tweets` with `userName` or `userId` | `next_cursor` → `cursor` |
+| TikTok | `data:tiktok.web.fetch_user_profile` | `data:tiktok.web.fetch_user_post` with `secUid` | `cursor` |
+| YouTube | `data:youtube.web.get_channel_id` | `data:youtube.web_v2.get_channel_videos` with `channel_id` | `continuation_token` |
+| 小红书 | `data:xiaohongshu.app_v2.get_user_info` | `data:xiaohongshu.app_v2.get_user_posted_notes` with `user_id` | `cursor` |
+| 抖音 | `data:douyin.web.handler_user_profile_v4` | `data:douyin.app.v3.fetch_user_post_videos` with `sec_user_id` | `max_cursor` |
 
 Match the profile to the brand before collecting. For YouTube Shorts inspect
 a separate Shorts action. Try one authorized preview first, for example:

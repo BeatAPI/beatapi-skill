@@ -2,7 +2,7 @@
 
 Read this when a search returns nothing useful, or you want filters, platform
 overviews or paging. Step 1 of the Search → Inspect → Run loop in the main Skill
-(<https://beatapi.io/skill.md>). Search needs no key.
+(<https://beatapi.io/SKILL.md>). Search needs no key.
 
 ```sh
 curl -sS -X POST https://api.beatapi.io/v1/capabilities/search \

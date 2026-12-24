@@ -28,7 +28,7 @@ offline checks only. Require explicit authorization before a live paid test.
   endpoint. Place it beside `beatapi.ts` in `app/api/beatapi/`. Configure a
   separate random `APP_SERVICE_TOKEN` for trusted callers and the verified
   `BEATAPI_TEXT_MODEL` on the server. Apply quotas and body limits upstream.
-  After user approval send `{"prompt":"Summarize this brief","approveSpend":true}`
+  After user approval send `{"prompt":"Summarize this brief"}`
   with the service token as bearer auth. Only trusted servers may call this route.
 
 Inject `BEATAPI_API_KEY` through server secrets only. Never ask for it in

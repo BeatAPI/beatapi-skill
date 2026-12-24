@@ -1,6 +1,7 @@
 # Product URL → storyboard → short video
 
-**Read one page.** Inspect `data:web.read` for `web_read` (REST
+**Read one page.** Follow the [Web API docs](https://beatapi.io/docs).
+Inspect `data:web.read` for `web_read` (REST
 `POST /v1/web/read`). Use the user's public HTTPS product URL. Reject
 credential-bearing URLs, local addresses and private networks.
 
@@ -23,10 +24,13 @@ Example brief for a folding lamp, assuming the hinge is verified:
 Read `output_text`. Reject unsupported benefits, invented discounts and
 unverifiable comparisons. Match total duration to the requested slot.
 
-**Render one proof.** Search `Muse Video 2` and `Seedance 2.6` and inspect
-matching candidates. Compare the same duration, resolution and image count.
-Pick one supported model within scope. Adapt this input to the live schema,
-including only rights-cleared reference images.
+**Render one proof.** Run `beatapi capabilities search --kind model --query 'image to video'`
+or `capabilities_search` with the same intent. Inspect returned video models
+for multi-image support, reference limits and compatible modes. Compare
+tiers for the same duration, resolution and image count. For visual examples,
+see [Muse Video 2](https://beatapi.io/muse-video-2-api) and
+[Seedance 2.6](https://beatapi.io/seedance-2.6-api). Adapt this input to
+the selected model’s live schema using only rights-cleared images.
 
 ```json
 {"model":"<inspected model id>","task_type":"reference","reference_images":["<approved HTTPS image>"],"prompt":"Vertical close-up. A hand folds the lamp at its hinge. Keep the base, logo and color fixed.","aspect_ratio":"9:16","duration":4,"generate_audio":false}

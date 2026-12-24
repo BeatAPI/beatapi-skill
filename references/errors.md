@@ -1,7 +1,7 @@
 # When something fails
 
 Read this on any error, a 429 or a timeout, from Search, Inspect or Run. The
-main Skill is <https://beatapi.io/skill.md>.
+main Skill is <https://beatapi.io/SKILL.md>.
 
 Every error is `{"error":{"code","message","retryable","request_id"}}`. Branch on
 `error.retryable`: when it is `false`, do not retry — fix the request or tell the

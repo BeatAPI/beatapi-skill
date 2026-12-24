@@ -2,7 +2,7 @@
 
 Read this when you need a capability's inputs, readiness, price tiers or
 `schema_hash`. Step 2 of the Search → Inspect → Run loop in the main Skill
-(<https://beatapi.io/skill.md>). Inspect needs no key.
+(<https://beatapi.io/SKILL.md>). Inspect needs no key.
 
 ```sh
 curl -sS -X POST https://api.beatapi.io/v1/capabilities/inspect \

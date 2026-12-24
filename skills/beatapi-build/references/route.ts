@@ -11,14 +11,13 @@ export async function POST(request: Request) {
   if (request.headers.get("authorization") !== `Bearer ${token}`)
     return new Response(null, { status: 401 });
 
-  const body = await request.json().catch(() => null);
-  if (body?.approveSpend !== true || typeof body.prompt !== "string" ||
-      !body.prompt.trim() || body.prompt.length > 2000)
+  const prompt = (await request.json().catch(() => null))?.prompt;
+  if (typeof prompt !== "string" || !prompt.trim() || prompt.length > 2000)
     return new Response(null, { status: 400 });
 
   // The trusted caller enforces user approval and quota before dispatch.
   try {
-    const content = await text(model, body.prompt);
+    const content = await text(model, prompt);
     return Response.json({ content }, { headers: { "Cache-Control": "no-store" } });
   } catch {
     return Response.json({ error: "Text request failed" }, { status: 502 });
