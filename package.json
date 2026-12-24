@@ -2,15 +2,16 @@
   "name": "beatapi-skill",
   "version": "0.3.0",
   "private": true,
-  "description": "Official Agent Skill for BeatAPI, the professional capability layer for any agent.",
+  "description": "BeatAPI Agent Skills for Claude Code, Cursor, Codex and OpenClaw. Use one key for LLMs, AI video, image and audio model APIs, social media and web data.",
   "type": "module",
   "scripts": {
+    "pages:sync": "node scripts/sync-pages.mjs",
     "contract:sync": "node scripts/contract.mjs --write",
     "contract:check": "node scripts/contract.mjs --check",
-    "validate:skill": "node scripts/validate-skill.mjs",
+    "validate:skill": "npm test",
     "submission:build": "node scripts/build-submission.mjs",
     "test": "node --test",
-    "verify": "npm run contract:check && npm run validate:skill && npm test && npm run submission:build"
+    "verify": "npm run validate:skill && npm run submission:build"
   },
   "engines": {
     "node": ">=20.19.0 <21 || >=22.12.0"
@@ -24,15 +25,21 @@
   },
   "homepage": "https://beatapi.io/docs",
   "keywords": [
-    "agent-skill",
-    "codex",
     "beatapi",
-    "agent-toolkit",
-    "social-data",
-    "ai-video",
-    "music-video",
-    "ecommerce-video",
-    "realtime-video"
+    "agent-skills",
+    "SKILL.md",
+    "claude-code",
+    "cursor",
+    "codex",
+    "openclaw-skills",
+    "npx skills add",
+    "ai-video-model-api",
+    "ai-image-model-api",
+    "ai-audio-model-api",
+    "social-media-api",
+    "web-data-api",
+    "seo-data",
+    "mcp"
   ],
   "license": "MIT"
 }

@@ -1,174 +1,48 @@
 <p align="center">
-  <img src="assets/readme/cover.svg" alt="BeatAPI Agent Skill — teach compatible Agents to discover, inspect, and run capabilities" width="100%" />
+  <img src="assets/readme/cover.svg" alt="BeatAPI Agent Skills — one key for AI models, social media and web data" width="100%" />
 </p>
-
 <p align="center">
-  <a href="https://beatapi.io/"><strong>Explore BeatAPI</strong></a> ·
-  <a href="https://beatapi.io/dashboard/apikeys">Create an API key</a> ·
-  <a href="https://beatapi.io/SKILL.md">Agent setup</a> ·
-  <a href="#install">Install</a>
+  <a href="https://beatapi.io">Website</a> ·
+  <a href="https://beatapi.io/docs">Docs</a> ·
+  <a href="https://beatapi.io/dashboard/apikeys">Get API Key</a> ·
+  <a href="https://beatapi.io/SKILL.md">Agent SKILL.md</a>
 </p>
 
-# BeatAPI Agent Skill
+# BeatAPI Agent Skills
 
-BeatAPI is the **professional capability layer for any agent**: one route to Model, Data, Tool,
-and Workspace capabilities. This repository teaches Agent Skills-compatible
-hosts when and how to discover, inspect, and run the capabilities currently
-available through BeatAPI.
+Use one BeatAPI key for LLMs, video, image and audio generation, social media research, web search and SEO. Each `SKILL.md` shows **Claude Code, Cursor, Codex and OpenClaw** how to check inputs and prices before running a task.
 
-Give a compatible Agent this one-line setup instruction:
-
-```text
-set up https://beatapi.io/SKILL.md
+```sh
+npx skills add BeatAPI/beatapi-skill --full-depth --skill 'beatapi-*'
 ```
 
-The public, agent-readable setup entrypoint is [`SKILL.md`](SKILL.md). It gives
-the shortest path from a BeatAPI key to the unified Search → Inspect → Run loop.
-It is an index: the loop, the rules that always apply, and links to short
-stand-alone pages in [`references/`](references/) (published under
-`https://beatapi.io/skill-refs/`), so an agent loads only the page it needs.
+| Skill | Use it for | Try asking |
+| --- | --- | --- |
+| [beatapi-core](skills/beatapi-core/SKILL.md) | Single model or data calls | “Which pages bring my competitor the most search traffic?” |
+| [beatapi-build](skills/beatapi-build/SKILL.md) | TypeScript, Next.js and Python integrations | “Add a video generation job to my Next.js app that survives a worker restart.” |
+| [beatapi-workflows](skills/beatapi-workflows/SKILL.md) | Product ads, competitor reports and character storyboards | “Turn this product page into a vertical ad with three shots.” |
+| [beatapi-video](skills/beatapi-video/SKILL.md) | Music Video, Ecommerce Video, Effects, Video Analysis, Realtime and legacy task recovery | “Show me the storyboard for my BeatAPI music video so I can reorder the shots.” |
 
-The installable Skill is self-contained at:
+The command selects all four folders under `skills/`. The standalone [root skill](SKILL.md) remains available for hosts that load a single file.
 
-```text
-skills/beatapi-video/
-```
+## Connect BeatAPI
 
-It contains concise orchestration instructions, exact workflow references,
-safe JSON templates, realistic evaluation prompts, UI metadata, and a reviewed
-copy of the public BeatAPI OpenAPI contract.
+[Get an API key](https://beatapi.io/dashboard/apikeys) and choose one connection.
 
-## Where this repository fits
+- **Hosted MCP** for quick lookups. Connect `https://beatapi.io/mcp` and set bearer authentication in your host’s secret store.
+- **CLI** for larger results and local files. Run `npm i -g beatapi && beatapi auth login` in your terminal. Use `BEATAPI_API_KEY` for servers and CI.
 
-```text
-Agent host -> BeatAPI Skill -> CLI or MCP -> BeatAPI -> Models · Social Data · SEO Data · Ads Data · Web Search · Workflows
-```
+## From data to a finished clip
 
-The Skill reflects the current public catalog and contract. Model and Social
-Data capabilities are discoverable today; Tool and Workspace routes depend on
-the interfaces and integrations available to the connected host.
+**Social Media & Web Data API.** Read a product page, compare recent public posts on X, TikTok, YouTube, Xiaohongshu and Douyin, then turn the strongest opening into a [shot list](skills/beatapi-workflows/references/product-ad.md).
 
-## What users can ask
+**AI video, image and audio model APIs.** Explore [Nano Banana 3](https://beatapi.io/nano-banana-3-api) for storyboard frames and compare [Muse Video 2](https://beatapi.io/muse-video-2-api) with [Seedance 2.6](https://beatapi.io/seedance-2.6-api) for motion. Use the [API docs](https://beatapi.io/docs) to add narration or connect the finished workflow to your app.
 
-- “Make a music video from these images and this song.”
-- “Let me choose and edit storyboard shots before composition.”
-- “Create a vertical product ad from these photos.”
-- “Check why my BeatAPI task failed.”
-- “Upload these local inputs and wait for the hosted result.”
-- “Configure BeatAPI success and failure webhooks.”
-- “Search and run a Social Data action through BeatAPI.”
-- “Create a 60-second Realtime Video session for my web app.”
+Search → Inspect → Run works across both. Try `beatapi capabilities search --query 'image to video' --kind model`, then `beatapi capabilities inspect <reference>` using a returned reference. Check [live pricing](https://api.beatapi.io/v1/pricing) before authorizing a run.
 
-The Skill prefers the Hosted MCP Search → Inspect → Run loop when the host
-provides it. The complete Agent Plugin also bundles focused local MCP tools. A
-standalone Skill installation falls back to the official `beatapi` CLI. None
-of these adapters asks the user to paste an API key into a conversation.
+## Also available on
 
-## Requirements
+- **RapidAPI** · [Image Suite](https://rapidapi.com/kh844257437/api/ai-image-generator-editor-api-nano-banana-3-flux-mj) · [Video Suite](https://rapidapi.com/kh844257437/api/ai-video-generator-api-seedance-2-5-veo-3-1-kling-4-5) · [Veo 3.1](https://rapidapi.com/kh844257437/api/veo-3-1-api-ai-text-image-to-video-8s-native-audio)
+- **Apify** · [Nano Banana 3](https://apify.com/beatapi/beatapi-nano-banana-3) · [Seedream 5.5](https://apify.com/beatapi/beatapi-seedream-5-5)
 
-- A BeatAPI customer account and API key
-- An Agent Skills-compatible host
-- One execution adapter:
-  - BeatAPI Hosted MCP or local tools supplied by the complete Agent Plugin; or
-  - Node.js 20.19+ / 22.12+ and `npm install --global beatapi`
-
-Create a key at <https://beatapi.io/dashboard/apikeys>. For a standalone Skill
-using the CLI fallback, authenticate in a terminal:
-
-```bash
-beatapi auth login
-```
-
-For MCP servers, CI, or ephemeral environments, set `BEATAPI_API_KEY` outside
-the prompt.
-
-## Install
-
-Clone the repository and copy or symlink the Skill folder into the host's Skill
-directory. For a Codex-compatible user installation:
-
-```bash
-mkdir -p ~/.agents/skills
-ln -s /absolute/path/to/beatapi-skill/skills/beatapi-video \
-  ~/.agents/skills/beatapi-video
-```
-
-Repository-scoped hosts can place the same folder under their documented local
-Skills directory. Invoke it explicitly as `$beatapi-video` or let compatible
-hosts trigger it from the description.
-
-Cross-host plugin distribution is provided by the separate
-`beatapi-agent-plugin` repository, which embeds this same Skill.
-
-## Contract integrity
-
-The installable folder bundles its own exact OpenAPI snapshot, so it remains
-self-contained when submitted to Skill directories. Both copies are locked to
-the reviewed public source:
-
-```bash
-npm run contract:sync
-npm run verify
-```
-
-`npm run verify` checks contract equality, frontmatter, metadata, linked
-resources, command guidance, templates, eval coverage, operation IDs, and
-credential patterns.
-
-## Repository structure
-
-```text
-skills/beatapi-video/
-├── SKILL.md
-├── agents/openai.yaml
-├── assets/
-├── evals/evals.json
-└── references/
-    ├── api-workflows.md
-    ├── beatapi.openapi.yaml
-    ├── credits-and-limits.md
-    ├── errors-and-recovery.md
-    ├── manual-music-video.md
-    └── realtime-video.md
-```
-
-See [docs/submission-checklist.md](docs/submission-checklist.md) before
-submitting the GitHub repository or Skill folder to a directory.
-
-Build a ready-to-upload ZIP with:
-
-```bash
-npm run submission:build
-```
-
-The artifact is written to `dist/beatapi-video-skill.zip`.
-
-## Also Available On
-
-[![Try AI Image Suite on RapidAPI](https://img.shields.io/badge/Try%20on%20RapidAPI-AI%20Image%20Suite-0055DA?style=flat-square)](https://rapidapi.com/kh844257437/api/ai-image-generator-editor-api-nano-banana-3-flux-mj) [![Try AI Video Suite on RapidAPI](https://img.shields.io/badge/Try%20on%20RapidAPI-AI%20Video%20Suite-0055DA?style=flat-square)](https://rapidapi.com/kh844257437/api/ai-video-generator-api-seedance-2-5-veo-3-1-kling-4-5)
-
-- **RapidAPI Hub (AI Image Suite):** [AI Image Generator & Editor API on RapidAPI](https://rapidapi.com/kh844257437/api/ai-image-generator-editor-api-nano-banana-3-flux-mj) — official BeatAPI access channel on RapidAPI Hub
-- **RapidAPI Hub (AI Video Suite):** [AI Video Generator API on RapidAPI](https://rapidapi.com/kh844257437/api/ai-video-generator-api-seedance-2-5-veo-3-1-kling-4-5) — official BeatAPI access channel on RapidAPI Hub
-- **RapidAPI Hub (Veo 3.1):** [Veo 3.1 API on RapidAPI](https://rapidapi.com/kh844257437/api/veo-3-1-api-ai-text-image-to-video-8s-native-audio) — official BeatAPI access channel on RapidAPI Hub
-- **Apify Store:** [Nano Banana 3 Actor](https://apify.com/beatapi/beatapi-nano-banana-3) · [Seedream 5.5 Actor](https://apify.com/beatapi/beatapi-seedream-5-5) — official BeatAPI access channels on Apify Store
-
-## Security
-
-Do not place API keys, webhook secrets, private media, or customer task data in
-prompts, fixtures, screenshots, or public issues. See [SECURITY.md](SECURITY.md).
-
-## License
-
-MIT
-
-<p align="center">
-  Built by <a href="https://beatapi.io/"><strong>BeatAPI</strong></a> — professional capability layer for any agent.
-</p>
-
-## Current gateway update (0.3.0)
-
-The installable `beatapi-video` Skill retains its existing install name and media
-recipes, and now carries the current general capability guide and Web references.
-It teaches readiness, schema hashes, preview, field projection and free stored
-result reads. It supports the bundled MCP 0.4.0 and CLI 0.4.0 interfaces. Search
-and Inspect define availability and pricing; model lists are discovered at runtime.
+[Contributing](CONTRIBUTING.md) · [Security](SECURITY.md) · [MIT license](LICENSE)

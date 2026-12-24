@@ -2,7 +2,7 @@
 
 Read this when you read a finished task, list tasks, want a callback instead of
 polling, or wonder how to spell an enum value. The main Skill is
-<https://beatapi.io/skill.md>. Needs the key.
+<https://beatapi.io/SKILL.md>. Needs the key.
 
 - **Result**: a succeeded image or video task has `output.url`, the primary
   asset (the first video, else the first image). `output.media[]` lists every

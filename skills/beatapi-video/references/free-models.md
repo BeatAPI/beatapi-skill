@@ -1,7 +1,7 @@
 # Free models
 
 Read this when the user wants a free model, or a free model answers 429. The
-main Skill is <https://beatapi.io/skill.md>.
+main Skill is <https://beatapi.io/SKILL.md>.
 
 The set of free models changes without notice; never hardcode ids. List what is
 free right now with Search:

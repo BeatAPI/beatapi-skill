@@ -14,7 +14,7 @@
 
 ## Before submission
 
-1. Run `npm run contract:sync` against the reviewed BeatAPI public contract.
+1. Run `npm run contract:check`. For upstream comparison set `BEATAPI_OPENAPI_SOURCE` to the reviewed YAML file.
 2. Run `npm run verify`.
 3. Run the official host validator when the target directory provides one.
 4. Confirm the repository is public and the default branch is `main`.
@@ -29,16 +29,14 @@
 
 ## Suggested listing copy
 
-**Name:** BeatAPI Agent Toolkit
+**Name:** BeatAPI Video
 
-**Short description:** Use BeatAPI models, Social Data, and workflows.
+**Short description:** Run BeatAPI video workflows and recover legacy tasks.
 
-**Long description:** Discover current text, image, and video models, inspect
-Social Data actions, and run production workflows through BeatAPI. The Skill
-uses the provider-neutral Search → Inspect → Run loop, preserves direct API and
-asynchronous task semantics, and keeps API keys outside prompts. It prefers
-BeatAPI MCP tools supplied by the host and otherwise uses the official
-`beatapi` CLI.
+**Long description:** Use Music Video, Ecommerce Video, Effects, Video
+Analysis and Realtime sessions with BeatAPI. Review storyboard shots,
+track existing tasks and verify hosted outputs. The standalone package
+includes the public capability guide and OpenAPI contract.
 
 **Standalone prerequisite:** A Skills-only submission does not include an MCP
 server. Users therefore need Node.js and the globally installed `beatapi` CLI

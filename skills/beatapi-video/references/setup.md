@@ -1,6 +1,6 @@
 # BeatAPI setup (hosts, keys, CLI)
 
-The main Skill is <https://beatapi.io/skill.md>. This page covers connecting a
+The main Skill is <https://beatapi.io/SKILL.md>. This page covers connecting a
 host once. Explain to the user only the steps that need their input.
 
 ## 1. Key
@@ -28,7 +28,7 @@ sent as `Authorization: Bearer <key>`, with or without its `sk-` prefix.
 - If the host has none of these, say which capability is missing. Reading this
   page does not grant network access.
 
-If the host supports persistent skills, save <https://beatapi.io/skill.md> as
+If the host supports persistent skills, save <https://beatapi.io/SKILL.md> as
 `beatapi/SKILL.md` in its skill directory.
 
 ## 3. Verify (read-only, costs nothing)

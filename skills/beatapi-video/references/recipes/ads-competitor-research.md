@@ -1,7 +1,7 @@
 # Recipe: competitor ad research
 
 Goal: see which ads a brand and its competitors are running on Meta, Google and TikTok, and
-what works. Uses the Search → Inspect → Run loop from <https://beatapi.io/skill.md>.
+what works. Uses the Search → Inspect → Run loop from <https://beatapi.io/SKILL.md>.
 Search for `data:ads`, inspect each reference before its first run, and call it with
 `capabilities_run`. Inputs below are the ones that matter; inspect lists the rest.
 

@@ -21,7 +21,7 @@ exactly as returned; never invent one.
 | --- | --- |
 | Tools named `capabilities_search`, `capabilities_inspect`, `capabilities_run` | MCP. Call the tools directly. |
 | A shell or HTTP tool (curl, fetch) | REST at `https://api.beatapi.io`, starting with the call below. |
-| Neither | Tell the user to connect BeatAPI (<https://beatapi.io/skill>), then stop. |
+| Neither | Tell the user to connect BeatAPI (<https://beatapi.io/SKILL.md>), then stop. |
 
 ```sh
 curl -sS -X POST https://api.beatapi.io/v1/capabilities/search \

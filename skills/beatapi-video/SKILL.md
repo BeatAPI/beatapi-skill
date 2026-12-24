@@ -1,9 +1,13 @@
 ---
 name: beatapi-video
-description: Use when a user asks an agent to call BeatAPI Model, Social Data, SEO Data, Ads Data, Web Search, or Workflow capabilities. Prefer bundled MCP tools when available or the official CLI as a fallback; covers text, image, video, social-data actions, Effects, Music Video, Ecommerce Video, Video Analysis, Realtime sessions, task monitoring, usage, webhooks, and API errors.
+description: Use when a user requests BeatAPI Music Video, Ecommerce Video, Effects, Video Analysis, Realtime sessions or recovery of a legacy beatapi_* task.
 ---
 
-# BeatAPI Agent Toolkit
+# BeatAPI Video
+
+When installed with `beatapi-core`, leave individual model, social, Web and
+SEO calls to that skill. Use the broader guide below for standalone installs
+and existing `beatapi_*` integrations.
 
 ## Current gateway contract
 
@@ -19,8 +23,8 @@ and price come from live Search and Inspect; never hardcode a list of models.
 
 Use `web_search`, `web_read`, `web_map`, `web_research` when available. Read
 [web-search.md](references/web-search.md) for fields and research polling.
-The official CLI 0.4.0 adds `capabilities result`, view/fields controls and
-`beatapi web search|read|map|research --file`. Check installed help first.
+Check installed CLI help for `capabilities result`, view/fields controls and
+`beatapi web search|read|map|research --file`.
 
 ## Use the unified capability surface
 
@@ -50,9 +54,7 @@ When BeatAPI MCP tools are unavailable, fall back to the official `beatapi` CLI
 for commands it supports, or use the bundled OpenAPI contract from trusted
 server-side code. The Skills-only distribution requires Node.js 20.19+ or
 22.12+. Check `beatapi --version` and `beatapi --help` before selecting commands.
-The 0.2.0 release lacks unified capability commands. The published 0.3.0 CLI
-adds `capabilities search`, `inspect`, `run` and `status`. If those commands are
-absent from installed help, use MCP or REST rather than inventing CLI flags.
+If unified capability commands are missing, use MCP or REST.
 
 ## Protect the account
 

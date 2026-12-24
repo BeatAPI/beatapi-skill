@@ -1,7 +1,7 @@
 # Recipe: SEO research for a domain
 
 Goal: size up a domain's search position, its competitors and its links. Uses the
-Search → Inspect → Run loop from <https://beatapi.io/skill.md>. Inspect each
+Search → Inspect → Run loop from <https://beatapi.io/SKILL.md>. Inspect each
 reference before the first run; inputs below are the required ones. Keyword and
 domain tools take `country`, default `us`; use the market the user cares about.
 

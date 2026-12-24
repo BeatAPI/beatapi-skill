@@ -2,7 +2,7 @@
 
 Goal: from one topic, find what people search for, which notes perform, and
 what commenters say, then summarize. Uses the Search → Inspect → Run loop from
-the main Skill (<https://beatapi.io/skill.md>). Prices are per call; check them
+the main Skill (<https://beatapi.io/SKILL.md>). Prices are per call; check them
 in Search results and tell the user the estimate before spending more than $1.
 
 Overview first if you are unsure what exists:

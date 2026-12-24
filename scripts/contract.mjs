@@ -1,124 +1,61 @@
 import { createHash } from "node:crypto";
 import { execFileSync } from "node:child_process";
-import {
-  existsSync,
-  mkdirSync,
-  readFileSync,
-  writeFileSync,
-} from "node:fs";
+import { mkdirSync, readFileSync, realpathSync, writeFileSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
-const bundledPath = resolve(root, "contract/beatapi.openapi.yaml");
-const skillBundledPath = resolve(
-  root,
-  "skills/beatapi-video/references/beatapi.openapi.yaml",
-);
+const bundled = resolve(root, "contract/beatapi.openapi.yaml");
+const video = resolve(root, "skills/beatapi-video/references/beatapi.openapi.yaml");
 const lockPath = resolve(root, "contract/contract.lock.json");
-const siblingSources = [
-  resolve(root, "../beatapi-examples/openapi/beatapi.yaml"),
-  resolve(root, "../../../beatapi-examples/openapi/beatapi.yaml"),
-];
-const siblingSource =
-  siblingSources.find((candidate) => existsSync(candidate)) ??
-  siblingSources[0];
-const sourcePath = process.env.BEATAPI_OPENAPI_SOURCE
-  ? resolve(process.env.BEATAPI_OPENAPI_SOURCE)
-  : siblingSource;
-const mode = process.argv.includes("--write") ? "write" : "check";
+const source = process.env.BEATAPI_OPENAPI_SOURCE;
 
-function sha256(content) {
-  return createHash("sha256").update(content).digest("hex");
-}
-
-function fail(message) {
-  console.error(message);
-  process.exit(1);
-}
-
-function readLock() {
-  if (!existsSync(lockPath)) fail(`Missing contract lock: ${lockPath}`);
-  return JSON.parse(readFileSync(lockPath, "utf8"));
-}
-
-function openapiVersion(content) {
-  const match = content.match(
-    /^info:\s*$[\s\S]*?^\s{2}version:\s*['"]?([^'"\n]+)['"]?\s*$/m,
-  );
-  return match?.[1]?.trim() || "unknown";
+function fingerprint(content) {
+  const version = content.toString("utf8").match(/^info:\s*$[\s\S]*?^  version:\s*['"]?([^'"\n]+)['"]?\s*$/m);
+  if (!version) throw new Error("Missing OpenAPI info.version");
+  return {
+    openapiVersion: version[1].trim(),
+    sha256: createHash("sha256").update(content).digest("hex"),
+  };
 }
 
 function sourceRef() {
   try {
-    return execFileSync(
-      "git",
-      ["-C", resolve(dirname(sourcePath), ".."), "rev-parse", "HEAD"],
-      { encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] },
-    ).trim();
+    return execFileSync("git", ["-C", dirname(resolve(source)), "rev-parse", "HEAD"],
+      { encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] }).trim();
   } catch {
     return process.env.BEATAPI_OPENAPI_REF || "unknown";
   }
 }
 
-if (mode === "write") {
-  if (!existsSync(sourcePath)) {
-    fail(
-      `OpenAPI source not found: ${sourcePath}\nSet BEATAPI_OPENAPI_SOURCE to an exact BeatAPI OpenAPI file.`,
-    );
+function syncContract() {
+  if (!source) throw new Error("Set BEATAPI_OPENAPI_SOURCE to the reviewed upstream YAML file.");
+  const content = readFileSync(source);
+  const lock = {
+    source: "https://github.com/BeatAPI/beatapi-examples",
+    ref: sourceRef(),
+    ...fingerprint(content),
+  };
+  for (const path of [bundled, video]) {
+    mkdirSync(dirname(path), { recursive: true });
+    writeFileSync(path, content);
   }
-
-  const content = readFileSync(sourcePath);
-  mkdirSync(dirname(bundledPath), { recursive: true });
-  mkdirSync(dirname(skillBundledPath), { recursive: true });
-  writeFileSync(bundledPath, content);
-  writeFileSync(skillBundledPath, content);
-  writeFileSync(
-    lockPath,
-    `${JSON.stringify(
-      {
-        source: "https://github.com/BeatAPI/beatapi-examples",
-        ref: sourceRef(),
-        openapiVersion: openapiVersion(content.toString("utf8")),
-        sha256: sha256(content),
-      },
-      null,
-      2,
-    )}\n`,
-  );
-  console.log(`Synchronized BeatAPI OpenAPI contract (${sha256(content)}).`);
-  process.exit(0);
+  writeFileSync(lockPath, JSON.stringify(lock, null, 2) + "\n");
 }
 
-if (!existsSync(bundledPath)) fail(`Missing bundled contract: ${bundledPath}`);
-if (!existsSync(skillBundledPath)) {
-  fail(`Missing Skill-bundled contract: ${skillBundledPath}`);
-}
-const bundled = readFileSync(bundledPath);
-const skillBundled = readFileSync(skillBundledPath);
-const lock = readLock();
-const bundledHash = sha256(bundled);
-
-if (lock.sha256 !== bundledHash) {
-  fail(
-    `Contract lock mismatch: expected ${lock.sha256}, received ${bundledHash}.`,
-  );
-}
-if (lock.openapiVersion !== openapiVersion(bundled.toString("utf8"))) {
-  fail("Contract OpenAPI version does not match contract.lock.json.");
-}
-if (!skillBundled.equals(bundled)) {
-  fail(
-    "The contract inside the installable Skill has drifted. Run npm run contract:sync.",
-  );
-}
-if (existsSync(sourcePath)) {
-  const source = readFileSync(sourcePath);
-  if (!source.equals(bundled)) {
-    fail(
-      `Bundled contract has drifted from ${sourcePath}. Run npm run contract:sync.`,
-    );
-  }
+export function checkContract() {
+  const content = readFileSync(bundled);
+  const lock = JSON.parse(readFileSync(lockPath, "utf8"));
+  const { sha256, openapiVersion } = fingerprint(content);
+  if (lock.sha256 !== sha256) throw new Error(`Contract lock mismatch: expected ${lock.sha256}, received ${sha256}`);
+  if (lock.openapiVersion !== openapiVersion) throw new Error("OpenAPI version mismatch");
+  if (!readFileSync(video).equals(content)) throw new Error("Video skill contract has drifted");
+  if (source && !readFileSync(source).equals(content)) throw new Error(`Contract differs from ${source}`);
+  return content.toString("utf8");
 }
 
-console.log(`BeatAPI OpenAPI contract verified (${bundledHash}).`);
+if (process.argv[1] && realpathSync(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  if (process.argv.includes("--write")) syncContract();
+  checkContract();
+  console.log("BeatAPI OpenAPI contract verified.");
+}

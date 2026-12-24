@@ -1,14 +1,13 @@
 # Changelog
 
-## 0.3.0 — 2026-10-02
-
-- Ship current capability, result-view and Web guidance in the installable Skill and synchronize its OpenAPI.
-
-
 ## [Unreleased]
 
 ### Added
 
+- Install `beatapi-core`, `beatapi-build` and `beatapi-workflows` alongside
+  `beatapi-video`. Each new entry and reference stays within 4,500 bytes.
+- Validate all four skills with `npm run validate:skill`. Refresh the public
+  pages in the video bundle with `npm run pages:sync`.
 - Audio recipe (`recipes/audio-seed-audio.md`, trigger words 音效, 视频配音, 分轨): `model:seed-audio-1.5`
   through `action` — dialogue, sound effects and music from a description (`generate`), a video's soundtrack
   (`video_to_audio`), its speech in another of 30 languages (`video_dubbing`) and speaker/sfx/bgm stems
@@ -52,6 +51,10 @@
 
 ### Changed
 
+- Route specialist video tasks to `beatapi-video` and individual calls to
+  `beatapi-core`. Use [the public entry](https://beatapi.io/SKILL.md) for setup.
+- Compare OpenAPI against an upstream file only when `BEATAPI_OPENAPI_SOURCE`
+  is set. The video ZIP and its locked contract remain self-contained.
 - Split the core `SKILL.md` into an index (66 lines, 3.6 KB, was 196 lines,
   11 KB) plus stand-alone pages under `references/`: `search.md`, `inspect.md`,
   `run.md`, `errors.md` and `billing.md` carry the former sections unchanged in
@@ -80,6 +83,10 @@
   the Hosted MCP Search → Inspect → Run interface while retaining focused local
   plugin and CLI fallbacks.
 - Update setup guidance for the published 0.3.0 CLI and current dynamic catalog.
+
+## 0.3.0 — 2026-10-02
+
+- Ship current capability, result-view and Web guidance in the installable Skill and synchronize its OpenAPI.
 
 ## [0.2.0] - 2026-07-31
 

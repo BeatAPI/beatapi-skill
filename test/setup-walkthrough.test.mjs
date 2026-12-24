@@ -155,3 +155,34 @@ test('free models are discovered at run time, never hardcoded', () => {
   const ids = new Set([...free.matchAll(/model:([a-z0-9.-]+-free)/g)].map((match) => match[1]));
   assert.deepEqual([...ids], []);
 });
+
+// The standalone video ZIP embeds the same pages as the hosted guide.
+const bundle = path => read(`skills/beatapi-video/${path}`);
+
+test('the bundle carries every public page, byte for byte', () => {
+  assert.ok(pagePaths.length);
+  for (const path of pagePaths) {
+    const file = `references/${path}`;
+    assert.ok(bundle(file) === read(file), `${file} drifted. Run npm run pages:sync`);
+  }
+});
+
+test('the bundled index is SKILL.md without its frontmatter', () => {
+  const expected = skill.replace(/^---\n[\s\S]*?\n---\n\n?/, '');
+  assert.ok(expected.startsWith('# '));
+  assert.ok(bundle('references/current.md') === expected, 'Run npm run pages:sync');
+});
+
+test('every page the bundled index links has a local copy', () => {
+  const links = refLinks(bundle('references/current.md'));
+  assert.ok(links.length);
+  for (const link of links) assert.ok(bundle(`references/${link}`), link);
+});
+
+test('the installable SKILL.md sends the agent to the local index and pages', () => {
+  const entry = bundle('SKILL.md');
+  for (const name of ['current', ...stepPages, 'web-search']) {
+    assert.ok(entry.includes(`(references/${name}.md)`), name);
+  }
+  assert.match(entry, /`https:\/\/beatapi\.io\/skill-refs\/<path>`\s+page it links is bundled here as `references\/<path>`/);
+});

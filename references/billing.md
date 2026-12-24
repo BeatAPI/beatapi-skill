@@ -1,7 +1,7 @@
 # Keys, balance, usage and cost
 
 Read this to handle the API key, check the balance, read usage, or report what
-a call cost. The main Skill is <https://beatapi.io/skill.md>.
+a call cost. The main Skill is <https://beatapi.io/SKILL.md>.
 
 ## The API key
 
